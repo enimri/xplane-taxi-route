@@ -186,6 +186,10 @@ follow-me car and its look, and the usage counter. Click an option to switch it;
 does. The Taxi Route menu itself keeps only the windows and actions. You can also give a key or button to
 the command `taxiroute/settings`.
 
+At the bottom: **Copy settings** puts them on the clipboard as a short list, to paste into a bug report or a
+message. **Reset to defaults** (click it twice) sets every option back to how Taxi Route comes; the usage
+counter is left as you set it.
+
 Settings are saved at once, in `Output/preferences/TaxiRoute.prf`.
 
 ## Usage counter (optional, off by default)
