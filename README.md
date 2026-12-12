@@ -202,16 +202,16 @@ about your flights. Switch it off and the plugin forgets the ID; switch it on ag
 
 ## Report a bug
 
-*Plugins > Taxi Route > Report a bug* saves `X-Plane 12/Output/TaxiRoute_bug_report.txt`, shows it in
-Explorer / Finder and opens the [bug form](https://github.com/enimri/xplane-taxi-route/issues/new?template=bug_report.yml)
-in your browser with the versions filled in: say what happened and drag the file into it (a free GitHub
-account is needed). Do it right after the problem, before restarting X-Plane, so the report has that flight
-in it.
+*Plugins > Taxi Route > Report a bug* puts a bug report on your clipboard and opens the
+[bug form](https://github.com/enimri/xplane-taxi-route/issues/new?template=bug_report.yml) in your browser with the
+versions filled in: click in the first box, press Ctrl+V (Cmd+V on a Mac), and say what happened (a free GitHub
+account is needed). A copy is saved in `X-Plane 12/Output/TaxiRoute_bug_report.txt`. Do it right after the
+problem, before restarting X-Plane, so the report has that flight in it.
 
-The file holds the Taxi Route and X-Plane versions, your system, graphics card, aircraft type, airport,
+The report holds the Taxi Route and X-Plane versions, your system, graphics card, aircraft type, airport,
 clearance, route and Taxi Route settings, and Taxi Route's own lines from X-Plane's `Log.txt`. Lines of
-other plugins are left out, and your user name is removed from folder paths. Open it to see everything
-before you share it. Bug reports are public on GitHub. The plugin sends nothing by itself.
+other plugins are left out, and your user name is removed from folder paths. You see all of it in the form
+before you send it. Bug reports are public on GitHub. The plugin sends nothing by itself.
 
 ## Updates
 

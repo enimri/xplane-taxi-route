@@ -6,15 +6,22 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting! In X-Plane, *Plugins > Taxi Route > Report a bug* saves
-        `X-Plane 12/Output/TaxiRoute_bug_report.txt` and opens this form. Please attach that file below:
-        it has the versions, airport, route, settings and Taxi Route's own lines from X-Plane's Log.txt.
-        Do it before restarting X-Plane, so the file has that flight in it.
+        Thanks for reporting! In X-Plane, *Plugins > Taxi Route > Report a bug* puts a report on your
+        clipboard and opens this form. It has the versions, airport, route, settings and Taxi Route's own
+        lines from X-Plane's Log.txt. Do it before restarting X-Plane, so the report has that flight in it.
+  - type: textarea
+    id: report
+    attributes:
+      label: Bug report
+      description: |
+        Click in this box and press Ctrl+V (Cmd+V on a Mac) to paste the report. A copy is also saved in
+        X-Plane 12/Output/TaxiRoute_bug_report.txt.
+      render: text
   - type: textarea
     id: what
     attributes:
       label: What happened?
-      description: What did you see, and what did you expect instead?
+      description: What did you see, and what did you expect instead? Screenshots help.
     validations:
       required: true
   - type: textarea
@@ -23,11 +30,6 @@ body:
       label: How to make it happen
       description: Airport, stand or runway, the clearance you used, and what you clicked.
       placeholder: "OJAI, stand 30, 'via H A5', then ..."
-  - type: textarea
-    id: report
-    attributes:
-      label: Bug report file
-      description: Drag TaxiRoute_bug_report.txt here (from X-Plane 12/Output). Screenshots help too.
   - type: input
     id: version
     attributes:
