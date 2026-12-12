@@ -138,7 +138,14 @@ Approaching a hold-short point or the runway holding point, a banner at the top 
 the distance (amber). If you are too fast to stop gently before it, it turns red, says **SLOW DOWN** and calls
 out the hold-short point; if you roll past it without stopping it blinks **STOP! You passed ...**. Once you
 have stopped there, it goes quiet: what happens next is up to ATC. *Hold-short warnings* and *Spoken
-callouts* can be switched off in the menu.
+warnings* can be switched off in the menu.
+
+### Spoken turns
+
+The next turn is spoken once, about 200 m before it (further at higher speed): "Left onto N7 in 200 metres",
+"Straight ahead onto A", "Sharp right onto B3". Nothing is said while you are parked or holding. Switch it
+off under *Plugins → Taxi Route → Spoken turns*. To hear only the turns, switch off *Spoken warnings* and
+leave *Spoken turns* on.
 
 ### Progressive taxi ("continue via ...")
 
