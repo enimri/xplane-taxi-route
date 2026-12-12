@@ -162,7 +162,10 @@ X-Plane only has the checkered car as a still model, so the first time it is nee
 animated copy of it from your own X-Plane install (in `Output/caches/TaxiRoute`): its wheels roll and the
 front ones steer, and at night its head- and taillight lenses glow and the roof-bar lamps flash. Leaving a stand, it waits until your pushback is
 complete (any tug: BetterPushback, X-Plane's own or another), then the route is re-planned from where the
-tug left you and the car meets you there; taxi straight out forwards and it comes as soon as you move. It slows for turns, waits before hold-short lines until
+tug left you and the car meets you there; taxi straight out forwards and it comes as soon as you move.
+It does not just appear: it starts a few hundred metres away on the taxiways (never on or across a runway),
+drives over, turns onto your route at a junction ahead and waits there for you. Where there is no such way in,
+it appears ahead of you. It slows for turns, waits before hold-short lines until
 you have stopped and move off again, and at the end pulls over to the right and drives off once you have
 stopped. Switch it off under *Plugins → Taxi Route → Follow-me car*.
 
