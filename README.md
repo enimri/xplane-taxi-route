@@ -83,6 +83,11 @@ in use from the airport's ATIS in both windows, for example *VATSIM ATIS K: depa
 ground and nothing is drawn yet, the picker selects it for you: add the taxiways ATC gives you, or click
 another runway. "(assumed)" means the ATIS only named the landing runway.
 
+**Controllers online.** Under the ATIS, the delivery, ground, tower, approach and departure controllers
+online at the airport are listed with their frequency, for example *VATSIM online: EDDF_C_GND 121.855,
+EDDF_C_TWR 118.780*, so you know whom to call. US airports are matched with and without the K ("JFK_GND").
+Only callsigns and frequencies are shown.
+
 **IVAO or VATSIM.** Choose under *Plugins → Taxi Route → Network*: **auto** (default) uses the network your
 aircraft is connected to, found by its position in the feeds, and shows both until then; **IVAO only** or
 **VATSIM only** always uses that one network's ATIS and traffic, so the other network's runways never get
@@ -174,6 +179,14 @@ you have stopped and move off again, and at the end pulls over to the right and 
 stopped. Switch it off under *Plugins → Taxi Route → Follow-me car*.
 
 Settings are saved in `Output/preferences/TaxiRoute.prf`.
+
+## Usage counter (optional, off by default)
+
+*Plugins > Taxi Route > Count me as a user (anonymous, once a day)* helps show how many pilots use Taxi Route,
+including those who update from inside X-Plane (downloads miss them). When it is on, the plugin sends this
+once a day, and only this: a random ID made on your computer the moment you switched it on, the Taxi Route
+version and your system (Windows, macOS or Linux). No name, no IP address is stored, no position and nothing
+about your flights. Switch it off and the plugin forgets the ID; switch it on again and it makes a new one.
 
 ## Report a bug
 
