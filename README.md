@@ -81,8 +81,12 @@ When an airport is loaded, the plugin reads the public IVAO and VATSIM data feed
 in use from the airport's ATIS in both windows, for example *VATSIM ATIS K: departures 25C 18, landing 25L
 25R*. ATIS departure runways are blue in the picker. If the ATIS names one departure runway, you are on the
 ground and nothing is drawn yet, the picker selects it for you: add the taxiways ATC gives you, or click
-another runway. If your aircraft is connected to one network (found by its position in the feed), only that
-network's ATIS is shown. "(assumed)" means the ATIS only named the landing runway.
+another runway. "(assumed)" means the ATIS only named the landing runway.
+
+**IVAO or VATSIM.** Choose under *Plugins → Taxi Route → Network*: **auto** (default) uses the network your
+aircraft is connected to, found by its position in the feeds, and shows both until then; **IVAO only** or
+**VATSIM only** always uses that one network's ATIS and traffic, so the other network's runways never get
+mixed in. Each ATIS line says which network it comes from.
 
 The feeds are read from `data.vatsim.net` and `api.ivao.aero` when an airport loads and every 3 minutes while
 a Taxi Route window is open; nothing is sent. The text of each ATIS is different, so only runways that exist
