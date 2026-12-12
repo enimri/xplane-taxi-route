@@ -47,7 +47,7 @@ Supported:
 
 ### Pick the clearance by clicking (no typing)
 
-Open **Plugins → Taxi Route → Pick clearance (click)**, or bind `taxiroute/toggle_picker` to a key or joystick button.
+Open **Plugins → Taxi Route → Settings → Pick clearance (click)**, or bind `taxiroute/toggle_picker` to a key or joystick button.
 
 The window has two halves: guided steps on the left and an airport map on the right. The yellow line at the top always tells you what to click next.
 
@@ -65,7 +65,7 @@ Map controls: the mouse wheel zooms, dragging moves the map, and **Center on me*
 
 ### Or type it
 
-**Plugins → Taxi Route → Type clearance** (`taxiroute/toggle_window`). Type the clearance and press Enter or **Draw**.
+**Plugins → Taxi Route → Settings → Type clearance** (`taxiroute/toggle_window`). Type the clearance and press Enter or **Draw**.
 
 **Clear** (or `taxiroute/clear`) removes the route in either window.
 
@@ -88,14 +88,14 @@ online at the airport are listed with their frequency, for example *VATSIM onlin
 EDDF_C_TWR 118.780*, so you know whom to call. US airports are matched with and without the K ("JFK_GND").
 Only callsigns and frequencies are shown.
 
-**IVAO or VATSIM.** Choose under *Plugins → Taxi Route → Network*: **auto** (default) uses the network your
+**IVAO or VATSIM.** Choose under *Plugins → Taxi Route → Settings → Network*: **auto** (default) uses the network your
 aircraft is connected to, found by its position in the feeds, and shows both until then; **IVAO only** or
 **VATSIM only** always uses that one network's ATIS and traffic, so the other network's runways never get
 mixed in. Each ATIS line says which network it comes from.
 
 The feeds are read from `data.vatsim.net` and `api.ivao.aero` when an airport loads and every 3 minutes while
 a Taxi Route window is open; nothing is sent. The text of each ATIS is different, so only runways that exist
-at the airport in your scenery are read. Switch it off under *Plugins → Taxi Route → Live ATIS*.
+at the airport in your scenery are read. Switch it off under *Plugins → Taxi Route → Settings → Live ATIS*.
 
 ### Network traffic on the picker map
 
@@ -104,7 +104,7 @@ small cyan aircraft with their callsign (and aircraft type when zoomed in): brig
 parked. Your own aircraft is recognised by its position and left out. The positions refresh every 30 seconds
 (the networks themselves update about every 15) and the map shows how old they are, so treat them as a
 heads-up, not a radar. Once your aircraft has been found on one network, only that network's feed is read for
-traffic (about 1-2 MB every 30 s while the picker is open). Switch it off under *Plugins → Taxi Route →
+traffic (about 1-2 MB every 30 s while the picker is open). Switch it off under *Plugins → Taxi Route → Settings →
 IVAO / VATSIM traffic on the picker map*.
 
 ### On the centreline
@@ -118,7 +118,7 @@ included. Where the scenery has neither near the route, the dashes stay on the n
 
 By default only the next stretch of the green line is lit, up to the next red stop bar (or about 300 m),
 and it lights up further as you move, like the follow-the-greens systems at large hubs. Once you are past a
-stop bar, the line beyond it appears. While the follow-me car leads you, the line ends at the car. Switch it off under *Plugins → Taxi Route → Follow the greens* to see
+stop bar, the line beyond it appears. While the follow-me car leads you, the line ends at the car. Switch it off under *Plugins → Taxi Route → Settings → Follow the greens* to see
 the whole route at once (the map always shows all of it).
 - Log lines start with `TaxiRoute:` in `Log.txt`.
 
@@ -127,7 +127,7 @@ the whole route at once (the map always shows all of it).
 When you slow below about 30 kt on the landing roll, the picker opens on the stand list and says which
 runway you landed on. Click your stand (list or the yellow dots on the map). Without taxiways the shortest
 route is drawn; add the ones ATC gives you and the route follows them. Turn it off under
-*Plugins → Taxi Route → Open stand picker after landing*.
+*Plugins → Taxi Route → Settings → Open stand picker after landing*.
 
 **Free stand suggestion.** It also picks a free stand that fits your aircraft and draws the route to it, so
 you have something to request (or to follow) before ATC assigns one. It uses the stand data of the scenery
@@ -139,7 +139,7 @@ On IVAO or VATSIM, stands where a network aircraft is parked are skipped and sho
 suggestion is refreshed with each traffic update), and when your callsign is an airline's (BAW123), that
 airline's gates are preferred. The suggested stand is ringed blue and marked *(free)* in the list; click
 another stand to use that instead, or add the taxiways ATC gives you. Switch it off under
-*Plugins → Taxi Route → Suggest a free stand that fits*.
+*Plugins → Taxi Route → Settings → Suggest a free stand that fits*.
 
 ### Hold-short warnings
 
@@ -153,7 +153,7 @@ warnings* can be switched off in the menu.
 
 The next turn is spoken once, about 200 m before it (further at higher speed): "Left onto N7 in 200 metres",
 "Straight ahead onto A", "Sharp right onto B3". Nothing is said while you are parked or holding. Switch it
-off under *Plugins → Taxi Route → Spoken turns*. To hear only the turns, switch off *Spoken warnings* and
+off under *Plugins → Taxi Route → Settings → Spoken turns*. To hear only the turns, switch off *Spoken warnings* and
 leave *Spoken turns* on.
 
 ### Progressive taxi ("continue via ...")
@@ -166,7 +166,7 @@ key). The destination stays, the taxiway you are on becomes the first pick, and 
 
 With a route drawn, a car from X-Plane's own library (nothing extra to install) drives 70-120 m ahead of
 your aircraft's centre along the green line, steering through corners in curves like a real car. Choose the
-look under *Plugins → Taxi Route*: the **checkered FOLLOW-ME car** (default) or the **pickup with a FOLLOW ME roof sign**.
+look under *Plugins → Taxi Route → Settings*: the **checkered FOLLOW-ME car** (default) or the **pickup with a FOLLOW ME roof sign**.
 X-Plane only has the checkered car as a still model, so the first time it is needed the plugin makes an
 animated copy of it from your own X-Plane install (in `Output/caches/TaxiRoute`): its wheels roll and the
 front ones steer, and at night its head- and taillight lenses glow and the roof-bar lamps flash. Leaving a stand, it waits until your pushback is
@@ -176,13 +176,21 @@ It does not just appear: it starts a few hundred metres away on the taxiways (ne
 drives over, turns onto your route at a junction ahead and waits there for you. Where there is no such way in,
 it appears ahead of you. It slows for turns, waits before hold-short lines until
 you have stopped and move off again, and at the end pulls over to the right and drives off once you have
-stopped. Switch it off under *Plugins → Taxi Route → Follow-me car*.
+stopped. Switch it off under *Plugins → Taxi Route → Settings → Follow-me car*.
 
-Settings are saved in `Output/preferences/TaxiRoute.prf`.
+### Settings
+
+*Plugins → Taxi Route → Settings...* opens one window with every option, in groups: the route on the
+ground, IVAO / VATSIM (live ATIS, traffic, which network), warnings and voice, after landing, the
+follow-me car and its look, and the usage counter. Click an option to switch it; each has a line on what it
+does. The Taxi Route menu itself keeps only the windows and actions. You can also give a key or button to
+the command `taxiroute/settings`.
+
+Settings are saved at once, in `Output/preferences/TaxiRoute.prf`.
 
 ## Usage counter (optional, off by default)
 
-*Plugins > Taxi Route > Count me as a user (anonymous, once a day)* helps show how many pilots use Taxi Route,
+*Plugins > Taxi Route > Settings > Count me as a user* helps show how many pilots use Taxi Route,
 including those who update from inside X-Plane (downloads miss them). When it is on, the plugin sends this
 once a day, and only this: a random ID made on your computer the moment you switched it on, the Taxi Route
 version and your system (Windows, macOS or Linux). No name, no IP address is stored, no position and nothing
