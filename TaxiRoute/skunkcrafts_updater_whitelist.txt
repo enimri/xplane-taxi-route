@@ -1,0 +1,14 @@
+LICENSE.txt|1013010850
+README.md|331436333
+WHATSNEW.txt|1840868582
+XPLM-SDK-license.txt|334932403
+lin_x64/TaxiRoute.xpl|645621941
+mac_x64/TaxiRoute.xpl|1615649270
+resources/crossbar_amber.obj|1045958936
+resources/followme_sign.obj|243708467
+resources/followme_sign.png|1420728273
+resources/followme_sign_LIT.png|1004992619
+resources/route_green.obj|3922510817
+resources/stopbar_red.obj|1934515211
+resources/taxiroute.png|1128404739
+win_x64/TaxiRoute.xpl|2798933271

@@ -1,0 +1,194 @@
+Taxi Route - what's new
+
+v0.7.5
+- Settings window: the network and car choices now show which one is picked (a box with a green dot;
+  the round buttons did not show in X-Plane 12), under a short "Which network" / "Which car" line.
+
+v0.7.4
+- Report a bug is simpler: the report goes on your clipboard and the bug form opens. Press Ctrl+V
+  (Cmd+V on a Mac) in its first box and say what happened. No Taxi Route window and no Explorer window
+  open any more (Explorer also opened in the wrong folder). A copy is still saved in
+  X-Plane 12/Output/TaxiRoute_bug_report.txt.
+
+v0.7.3
+- Settings window: "Copy settings" puts your settings on the clipboard as a short list, to paste into a
+  bug report or message. "Reset to defaults" (click twice) sets every option back to how Taxi Route comes;
+  the usage counter stays as you set it.
+
+v0.7.2
+- Settings window: Plugins > Taxi Route > Settings... opens one window with every option, in groups
+  (route on the ground, IVAO / VATSIM, warnings and voice, after landing, follow-me car, usage counter),
+  each with a line on what it does. The menu is now short: the windows, Settings, What's new and
+  Report a bug. The command taxiroute/settings opens it from a key or button.
+
+v0.7.1
+- The optional usage counter is now in the menu: Plugins > Taxi Route > Count me as a user (anonymous,
+  once a day). It is off unless you switch it on. When on, it sends only a random ID made on your
+  computer, the Taxi Route version and your system, once a day. Switching it off forgets the ID.
+
+v0.7.0
+- Controllers online: under the live ATIS, the windows now list the delivery, ground, tower, approach and
+  departure controllers online at your airport with their frequency, for example
+  "VATSIM online: EDDF_C_GND 121.855, EDDF_C_TWR 118.780". It follows the Network choice (auto, IVAO,
+  VATSIM).
+- Optional usage counter, off unless you switch it on: Plugins > Taxi Route > Count me as a user
+  (anonymous, once a day). It sends only a random ID made on your computer, the Taxi Route version and
+  your system, once a day, so we can see how many pilots use Taxi Route. Switching it off forgets the ID.
+
+v0.6.0
+- Report a bug: Plugins > Taxi Route > Report a bug saves a report file (Taxi Route and X-Plane versions,
+  airport, route, settings and Taxi Route's own lines from Log.txt, without your user name) and opens the
+  bug form on the download page, where you say what happened and attach the file. The plugin sends nothing
+  by itself.
+
+v0.5.9
+- IVAO and VATSIM kept apart: choose under Plugins > Taxi Route > Network whether the live ATIS and the
+  traffic on the map come from IVAO only, VATSIM only, or (auto, as before) the network your aircraft is
+  connected to. With one network chosen, only its feed is read and only its ATIS runways are used.
+
+v0.5.8
+- The follow-me car no longer pops up in front of you: it starts a few hundred metres away on the
+  airport's taxiways and drives over to meet you, turning onto your route at a junction ahead and
+  waiting there until you taxi up. It never drives on or across a runway to get there. Where there is no
+  such way in, it appears ahead of you as before.
+
+v0.5.7
+- Stand and gate numbers on the picker map: every yellow stand dot now has its name next to it once you
+  zoom in ("Gate A12" is shown as "A12"). Your stand is labelled in green, the suggested free stand in
+  blue and stands taken by IVAO / VATSIM aircraft in red. Where labels would overlap, some are left out;
+  zoom in to see them all.
+
+v0.5.6
+- Spoken turns: the next turn is spoken once, about 200 m before it: "Left onto N7 in 200 metres",
+  "Straight ahead onto A", "Sharp right onto B3". Turn it on or off under
+  Plugins > Taxi Route > Spoken turns. "Spoken callouts" is now called "Spoken warnings (hold short,
+  stand)": switch that off and leave Spoken turns on to hear only the turns.
+
+v0.5.5
+- The green dashes now sit on the airport's own taxiway centreline (its green centreline lights, or the
+  painted yellow line), including round the curves, instead of a few metres beside it. The ATC taxi
+  network in the scenery is often drawn slightly off the centreline. The follow-me car drives on the
+  same line. Where the scenery has no centreline near the route, nothing changes.
+
+v0.5.4
+- Follow the greens with the follow-me car: the green line now ends at the car leading you, instead of
+  running on ahead of it. It lights up further as the car drives on.
+
+v0.5.3
+- Fix: the green line no longer gets longer and shorter when you zoom the view. X-Plane chose how far to
+  draw the small green dashes (and the red and amber bars) from their size and the zoom, so the far ones
+  came and went; they now always show up to 6 km away.
+
+v0.5.2
+- Follow-me cars: no more bright dots on the roof lamps and taillights. The lamps glow through their own
+  lenses only (the roof lamps still flash left and right); the headlights still light the road ahead.
+
+v0.5.1
+- Fix: at night a huge pale-yellow glow could cover the sky behind the follow-me car. The flashing roof
+  lamps' light was given without a unit, which X-Plane drew as an enormous billboard. They are now small
+  lamp-sized glows (250 candela) on both cars.
+
+v0.5.0
+- Free stand after landing: when the stand picker opens on the landing roll, it now picks a free stand
+  that fits your aircraft and draws the route to it (it is ringed blue and marked "(free)"). It uses the
+  scenery's stand sizes and types, prefers stands near you, keeps airliners off GA ramps, hangars and
+  cargo aprons, and on IVAO / VATSIM skips stands where a network aircraft is parked (shown red) and
+  prefers your airline's gates. Click another stand to use that one. Switch it off under
+  Plugins > Taxi Route > Suggest a free stand that fits.
+
+v0.4.9
+- IVAO / VATSIM traffic on the picker map: aircraft on the ground at your airport are drawn as small
+  cyan aircraft with their callsign (and type when zoomed in), bright when taxiing, dim when parked, so you
+  can see who is on the taxiway ahead. It refreshes every 30 seconds while the picker is open; the map
+  says how old the positions are. Your own aircraft is left out. Switch it off under
+  Plugins > Taxi Route > IVAO / VATSIM traffic on the picker map.
+
+v0.4.8
+- Live ATIS from IVAO and VATSIM: both windows show the runways in use from the controllers' ATIS
+  ("VATSIM ATIS K: departures 25C 18, landing 25L 25R"), and the picker marks the departure runways
+  in blue. When the ATIS names one departure runway and you are on the ground with nothing drawn yet, the
+  picker selects it for you; add the taxiways ATC gives you, or click another runway.
+  If your aircraft is connected to one of the networks, only that network's ATIS is used.
+  Switch it off under Plugins > Taxi Route > Live ATIS.
+
+v0.4.7
+- Follow the greens: only the next stretch of the green line is lit, up to the next stop bar (or about
+  300 m), and it lights up further as you taxi, like the real systems at the big hubs. Turn it off under
+  Plugins > Taxi Route > Follow the greens to see the whole route again.
+- Saved routes: every clearance you actually taxied is remembered for that airport. Both windows show
+  them as green "Saved" buttons, most used first: one click draws it again. Right-click one to forget it.
+- More realistic follow-me car lights at night: the lenses of the headlamps, taillights and roof-bar lamps
+  themselves glow, and the roof lamps flash left and right like a real airside car, without the strong
+  amber light that used to cover the car and the road. The pickup's roof-sign beacons flash the same way.
+
+v0.4.6
+- Fix: the checkered follow-me car's rolling wheels, head- and taillights and roof beacons now really
+  show. In v0.4.5 X-Plane refused the animated copy (its first line was wrong) and showed the still car.
+- The follow-me car's lights now sit inside its own lamps: headlights in the headlamps, taillights in
+  the red tail clusters, and the amber beacons in the red blocks at the ends of the roof bar (they were
+  floating in front of the car and above the bar).
+- The pickup has its FOLLOW ME roof sign back, now with X-Plane's rotating amber vehicle beacons.
+
+v0.4.5
+- The follow-me car is X-Plane's checkered VW again, now with rolling, steering wheels, headlights,
+  taillights and rotating amber beacons on its roof bar (the plugin builds an animated copy of the model
+  from your X-Plane install). The crew pickup is still in the menu; the roof sign is gone.
+- What's new / update window (Plugins > Taxi Route): the installed version, the changelog, and a check
+  for a newer version. It opens by itself once after an update.
+- Update from inside X-Plane: "Update to vX now" downloads only the changed files, verifies every one
+  (CRC32) and then installs them, or changes nothing if anything fails. Restart X-Plane or use
+  Developer > Reload plugins to load the new version. Skunkcrafts Updater still works as before.
+
+v0.4.4
+- The follow-me vehicle now looks like one: the animated pickup carries a yellow-and-black checkered
+  FOLLOW ME roof sign (lit at night) with two flashing amber beacons. Wheels still roll and steer.
+  The classic checkered car (static wheels) is still in the menu.
+
+v0.4.3
+- Follow-me car keeps its distance: 70-120 m ahead of the aircraft's centre (was 35-70 m, too close to an
+  airliner's nose).
+- Real turns: the car steers after the route with a car's turning circle, so it drives curves instead of
+  snapping 90 degrees at corners.
+- Moving wheels: new default car is X-Plane's crew car, whose wheels roll and steer (with headlights and a
+  driver). The checkered FOLLOW-ME car is still available in the menu; X-Plane only has it as a static model,
+  so its wheels can't move.
+- If you creep up behind the car waiting at a hold-short line, it moves on.
+
+v0.4.2
+- Taxiways ATC names are followed even against the scenery's one-way marking (those flags are mostly
+  for AI traffic), with a note instead of "No route". E.g. OJAI "26R via C1 A F H" now draws.
+  Taxiways ATC did not name still respect one-way, so no odd detours.
+- Status lines are no longer broken in the middle ("F is" on its own line) and are coloured:
+  red = no route, amber = warnings.
+- Follow-me car waits for your pushback: at the stand it stays away until the push is complete (works with
+  any pushback: BetterPushback, X-Plane's own, others), then the route is re-planned from where the tug left
+  you and the car meets you there. Taxiing out forwards without a pushback brings it at once.
+
+v0.4.1
+- New look for the "Type clearance" window: dark, high-contrast like the picker, bigger input box with
+  arrow keys / Home / End and Ctrl+V paste (Windows), shows the airport and its runways, clickable examples
+  and your recent clearances, an "Open map picker" button, colour-coded status lines.
+
+v0.4.0
+- Follow-me car: X-Plane's library follow-me car drives ahead of you along the route, slows for turns,
+  waits before hold-short lines and pulls over at the end. Menu: Plugins > Taxi Route > Follow-me car.
+
+v0.3.0
+- Arrival mode: after landing, the picker opens on the stand list (shortest route until you add ATC's taxiways).
+- Hold-short warnings: banner counts down to hold-short points; red + voice "slow down" when too fast to stop,
+  "STOP! You passed ..." if you roll through. Quiet once you have stopped there.
+- Progressive taxi: "Continue from here" keeps the destination and starts from the taxiway you are on.
+- Menu switches for warnings, voice and arrival mode (saved in Output/preferences/TaxiRoute.prf).
+
+v0.2.0
+- Updates through Skunkcrafts Updater.
+- The plugin tells you in the sim when a newer version is out (Plugins > Taxi Route and the window).
+- Router: no U-turns and no looping routes; explains one-way problems
+  ("F is one-way here and can't be entered from A").
+- Picker: only offers taxiways you can turn into; orange arrows show one-way taxiways on the map.
+
+v0.1.1
+- MIT license included in the downloads.
+
+v0.1.0
+- First release: pick or type the ATC taxi clearance, route drawn on the ground and on the map.
