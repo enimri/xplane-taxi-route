@@ -1,0 +1,44 @@
+name: Bug report
+description: Something in Taxi Route does not work as it should.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! In X-Plane, *Plugins > Taxi Route > Report a bug* saves
+        `X-Plane 12/Output/TaxiRoute_bug_report.txt` and opens this form. Please attach that file below:
+        it has the versions, airport, route, settings and Taxi Route's own lines from X-Plane's Log.txt.
+        Do it before restarting X-Plane, so the file has that flight in it.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen
+      description: Airport, stand or runway, the clearance you used, and what you clicked.
+      placeholder: "OJAI, stand 30, 'via H A5', then ..."
+  - type: textarea
+    id: report
+    attributes:
+      label: Bug report file
+      description: Drag TaxiRoute_bug_report.txt here (from X-Plane 12/Output). Screenshots help too.
+  - type: input
+    id: version
+    attributes:
+      label: Taxi Route version
+      placeholder: "0.6.0"
+  - type: input
+    id: xplane
+    attributes:
+      label: X-Plane version
+  - type: input
+    id: system
+    attributes:
+      label: System
+      placeholder: "Windows / macOS / Linux"
