@@ -1,5 +1,7 @@
 # Taxi Route: an X-Plane 12 plugin
 
+![Taxi Route: ATC taxi clearances, drawn on the ground](docs/banner.jpg)
+
 Pick or type the taxi clearance ATC gives you (VATSIM, IVAO or offline). The plugin draws the route on the ground and on the map:
 
 - **Green dashes** show the taxi route.
