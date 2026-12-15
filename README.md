@@ -49,7 +49,7 @@ Supported:
 
 ### Pick the clearance by clicking (no typing)
 
-Open **Plugins → Taxi Route → Settings → Pick clearance (click)**, or bind `taxiroute/toggle_picker` to a key or joystick button.
+Open **Plugins → Taxi Route → Pick clearance (click)**, or bind `taxiroute/toggle_picker` to a key or joystick button.
 
 The window has two halves: guided steps on the left and an airport map on the right. The yellow line at the top always tells you what to click next.
 
@@ -67,7 +67,7 @@ Map controls: the mouse wheel zooms, dragging moves the map, and **Center on me*
 
 ### Or type it
 
-**Plugins → Taxi Route → Settings → Type clearance** (`taxiroute/toggle_window`). Type the clearance and press Enter or **Draw**.
+**Plugins → Taxi Route → Type clearance** (`taxiroute/toggle_window`). Type the clearance and press Enter or **Draw**.
 
 **Clear** (or `taxiroute/clear`) removes the route in either window.
 
@@ -98,6 +98,31 @@ mixed in. Each ATIS line says which network it comes from.
 The feeds are read from `data.vatsim.net` and `api.ivao.aero` when an airport loads and every 3 minutes while
 a Taxi Route window is open; nothing is sent. The text of each ATIS is different, so only runways that exist
 at the airport in your scenery are read. Switch it off under *Plugins → Taxi Route → Settings → Live ATIS*.
+
+### Taxi clearances sent as text (IVAO and VATSIM)
+
+Controllers sometimes type the taxi clearance instead of saying it, for example *taxi to holding point
+runway 12L via Z, L4, M, M1, hold short of runway 12L*. Taxi Route picks it up and draws the route by
+itself, and says "Route drawn". It takes a text message when:
+
+- it comes from delivery, ground, apron or tower at the airport you are on;
+- it is a private message to you, or names your callsign, or names nobody and was sent on the frequency
+  tuned on COM1 or COM2;
+- it reads like a taxi clearance (taxi or via, to a runway, holding point, stand or gate);
+- you are on the ground.
+
+A message to another aircraft is left alone. If the route is wrong, use *Plugins → Taxi Route → Clear
+route* and pick or type it.
+
+- **IVAO:** works with the **Altitude** pilot client as it is. Altitude writes the text messages it
+  receives to its log (`%APPDATA%\IVAO\Altitude\Logs`), and Taxi Route reads that file.
+- **VATSIM:** works with **xPilot 4** and the small Taxi Route helper for it. Choose *Plugins → Taxi Route →
+  Install the xPilot helper*, then restart xPilot (or copy `TaxiRoute/xpilot_helper/TaxiRouteXpilot.dll`
+  straight into xPilot's `Plugins` folder yourself; type `.plugins` in xPilot to open it). The helper
+  only listens: it writes the text messages xPilot receives to a file that Taxi Route reads.
+
+Taxi Route only reads these files and sends nothing. Switch it off under *Plugins → Taxi Route → Settings
+→ Draw taxi clearances sent as text*.
 
 ### Network traffic on the picker map
 
@@ -175,8 +200,10 @@ front ones steer, and at night its head- and taillight lenses glow and the roof-
 complete (any tug: BetterPushback, X-Plane's own or another), then the route is re-planned from where the
 tug left you and the car meets you there; taxi straight out forwards and it comes as soon as you move.
 It does not just appear: it starts a few hundred metres away on the taxiways (never on or across a runway),
-drives over, turns onto your route at a junction ahead and waits there for you. Where there is no such way in,
-it appears ahead of you. It slows for turns, waits before hold-short lines until
+drives over, turns onto your route at a junction ahead and waits there for you. On a long taxiway with no
+side taxiways it comes towards you along your own taxiway, beside the centreline, makes a U-turn in front of
+you and leads from there (if you start taxiing early, it turns round sooner). Only where neither fits does it
+appear ahead of you. It slows for turns, waits before hold-short lines until
 you have stopped and move off again, and at the end pulls over to the right and drives off once you have
 stopped. Switch it off under *Plugins → Taxi Route → Settings → Follow-me car*.
 
