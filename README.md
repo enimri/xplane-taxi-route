@@ -108,8 +108,14 @@ itself, and says "Route drawn". It takes a text message when:
 - it comes from delivery, ground, apron or tower at the airport you are on;
 - it is a private message to you, or names your callsign, or names nobody and was sent on the frequency
   tuned on COM1 or COM2;
-- it reads like a taxi clearance (taxi or via, to a runway, holding point, stand or gate);
+- it reads like a taxi clearance (taxi, continue or via, to a runway, holding point, stand or gate, or
+  taxi ... hold short of a taxiway or runway);
 - you are on the ground.
+
+When the clearance stops at a hold short (*taxi Z, L4, M, hold short M1*), the next instruction
+continues the drawn route from where you are, instead of starting again: *continue M1, holding point
+12L* extends it to the runway, and you hear "Route continued". That happens when the message says
+continue, comes while you are holding there, or carries on from a taxiway still ahead of you.
 
 A message to another aircraft is left alone. If the route is wrong, use *Plugins → Taxi Route → Clear
 route* and pick or type it.
