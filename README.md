@@ -140,6 +140,16 @@ heads-up, not a radar. Once your aircraft has been found on one network, only th
 traffic (about 1-2 MB every 30 s while the picker is open). Switch it off under *Plugins → Taxi Route → Settings →
 IVAO / VATSIM traffic on the picker map*.
 
+### Traffic on your route ahead
+
+While you taxi a route, Taxi Route also reads the ground traffic every 15 seconds (only while on the ground with
+a route drawn) and looks for network aircraft on your route up to 600 m ahead. The nearest one shows under the
+guidance line, for example *TRAFFIC: QTR95E (A35K) stopped on B1, 300 m ahead*, and when it is within 500 m
+you hear it once: "Traffic ahead on B1, stopped" (or "taxiing", or "coming towards you"). The follow-me car
+waits 50 m behind it and drives on when it has moved. Positions from the networks are up to 15-30 seconds old
+(moving aircraft are moved on along their heading for that time), so it is a heads-up: look out of the window.
+It uses the same setting as the traffic on the picker map.
+
 ### On the centreline
 
 The route is found on the scenery's ATC taxi network, which is often drawn a few metres beside the
