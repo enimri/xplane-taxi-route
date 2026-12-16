@@ -150,6 +150,27 @@ waits 50 m behind it and drives on when it has moved. Positions from the network
 (moving aircraft are moved on along their heading for that time), so it is a heads-up: look out of the window.
 It uses the same setting as the traffic on the picker map.
 
+### Departure runway from the FMS (Zibo 737)
+
+Flying the Zibo 737 (B737-800X), Taxi Route reads the departure runway you entered in the FMS (DEP/ARR page).
+When nothing is drawn yet and you are on the ground at that airport, the picker pre-selects that runway, so you
+only add the taxiways ATC gives you. It wins over the runway from the live ATIS; click another runway to change
+it. ToLiSS Airbuses do not publish their FMS runway to other plugins, so for them the ATIS runway is used.
+
+### Better Pushback
+
+When you plan a pushback with Better Pushback, Taxi Route reads the plan as soon as the planner closes and
+draws your route from where the tug will leave you, facing the way you will face, instead of from the stand. The
+header says *Pushback planned (Better Pushback): the route starts where the tug leaves you.* The follow-me car
+meets you there once the push is done.
+
+### Taxi chart for AviTab
+
+With AviTab installed, every route is also saved as a north-up picture (runways, taxiways with their names,
+your route in green, hold-short and crossing points) in AviTab's Charts app, folder *TaxiRoute*, file *ICAO taxi
+route.png*. Open it again after a new route to see the new one. Switch it off under *Settings → Taxi chart for
+AviTab*.
+
 ### On the centreline
 
 The route is found on the scenery's ATC taxi network, which is often drawn a few metres beside the
