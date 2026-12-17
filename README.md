@@ -166,10 +166,16 @@ meets you there once the push is done.
 
 ### Taxi chart for AviTab
 
-With AviTab installed, every route is also saved as a north-up picture (runways, taxiways with their names,
-your route in green, hold-short and crossing points) in AviTab's Charts app, folder *TaxiRoute*, file *ICAO taxi
-route.png*. Open it again after a new route to see the new one. Switch it off under *Settings → Taxi chart for
-AviTab*.
+With AviTab installed, every route is also saved in AviTab's Charts app, folder *TaxiRoute*:
+
+- *ICAO taxi route.png*: a north-up picture (runways, taxiways with their names, your route in green, hold-short
+  and crossing points). It comes with its calibration file, so AviTab shows your aircraft moving on it, like a
+  moving map.
+- *ICAO taxi briefing.png*: the departure briefing. The clearance, the route, the hold points and crossings in
+  order with their distances, the taxi distance and time at 15 kt, and the runway length from where you enter
+  the runway (full length, or for an intersection departure how much is left and how much is behind you).
+
+Open them again after a new route to see the new ones. Switch them off under *Settings → Taxi chart for AviTab*.
 
 ### On the centreline
 
