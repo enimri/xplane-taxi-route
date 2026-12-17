@@ -1,0 +1,17 @@
+Taxi Route for X-Plane 12
+Copyright (c) 2026 enimri. All rights reserved.
+
+You may download, install and use Taxi Route free of charge, including in videos and live streams.
+
+You may not, without written permission:
+- sell it or charge for it;
+- redistribute it: upload it elsewhere, or bundle it with other products (link to
+  https://github.com/enimri/xplane-taxi-route instead);
+- modify, decompile, disassemble or reverse engineer it, except where the law allows this
+  regardless of this licence.
+
+The parts taken from the X-Plane SDK keep their own licence (XPLM-SDK-license.txt).
+
+Taxi Route is for flight simulation only and must not be used for real-world navigation.
+It is provided "as is", without warranty of any kind. In no event shall the author be liable for
+any claim, damages or other liability arising from its use.
