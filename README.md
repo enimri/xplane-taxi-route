@@ -253,9 +253,11 @@ It does not just appear: it starts a few hundred metres away on the taxiways (ne
 drives over, turns onto your route at a junction ahead and waits there for you. On a long taxiway with no
 side taxiways it comes towards you along your own taxiway, beside the centreline, makes a U-turn in front of
 you and leads from there (if you start taxiing early, it turns round sooner). Only where neither fits does it
-appear ahead of you. It slows for turns, waits before hold-short lines until
-you have stopped and move off again, and at the end pulls over to the right and drives off once you have
-stopped. Switch it off under *Plugins → Taxi Route → Settings → Follow-me car*.
+appear ahead of you. It slows for turns, and waits before taxiway hold-short lines until
+you have stopped and move off again. Like a real follow-me car it never goes onto a runway: before a runway
+(one to hold short of, one you are cleared to cross, or the holding point at the end) it pulls over to the
+right short of the stop bar. Once you have crossed and are clear of the runway, it comes in again from the
+taxiways on the other side and leads on. At the end it drives off once you have stopped. Switch it off under *Plugins → Taxi Route → Settings → Follow-me car*.
 
 ### Settings
 
