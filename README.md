@@ -150,6 +150,13 @@ waits 50 m behind it and drives on when it has moved. Positions from the network
 (moving aircraft are moved on along their heading for that time), so it is a heads-up: look out of the window.
 It uses the same setting as the traffic on the picker map.
 
+### METAR and TAF
+
+The picker shows the airport's latest METAR (in yellow) and TAF (in grey, one line per change group) under the
+live ATIS. They come from aviationweather.gov (NOAA), refreshed every 10 minutes while the picker or the main
+window is open. Only the airport code is sent. Airports without a weather station show none. Switch it off under
+*Settings → METAR and TAF*.
+
 ### Departure runway from the FMS (Zibo 737)
 
 Flying the Zibo 737 (B737-800X), Taxi Route reads the departure runway you entered in the FMS (DEP/ARR page).
