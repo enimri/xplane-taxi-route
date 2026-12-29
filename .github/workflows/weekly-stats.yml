@@ -1,0 +1,38 @@
+name: Weekly summary to Discord
+
+# Mondays 08:00 UTC: downloads of the releases, the change since the last
+# summary, and bug reports, posted to the Discord channel of the
+# DISCORD_WEBHOOK secret. USAGE_URL (optional, a secret so that it stays out of
+# the logs) adds the opt-in users counter. The counts are kept in
+# stats/downloads.json for the next week. By hand: Actions > Run workflow.
+on:
+  schedule:
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: read
+
+concurrency: weekly-stats
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Post the summary
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          USAGE_URL: ${{ secrets.USAGE_URL }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/weekly_stats.py
+      - name: Keep the counts for next week
+        run: |
+          git add -A stats 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Weekly download counts"
+          git pull -q --rebase
+          git push -q
