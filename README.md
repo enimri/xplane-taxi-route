@@ -82,15 +82,15 @@ some add-on airports draw theirs as 3D models, which leaves only runways and tax
   an A380 still looks bigger than a Cessna.
 - **Heading up** turns the map the way you are facing; the red arrow then points north.
 - **Wide map** hides the panel on the left, and puts your flight, ATIS, METAR and clearance on the map.
-- **Mini map** opens a small round radar in the lower left corner, to keep open while taxiing. See below.
+- **Mini map** opens a small see-through map in the lower left corner, to keep open while taxiing. See below.
 - While you taxi, a large banner at the top shows the next turn or stop: an arrow, the distance and the taxiway,
   with your clearance and how far is left below it.
   The mini map has it too.
 
 ### The mini map
 
-A round, game-style radar without a window frame. It turns with you, with your aircraft in white a little below the
-middle, and zooms out as you go faster. Your route is the pink line, red dots are stops, amber ones are runways you
+A wide, see-through, game-style map with round corners and no window frame. It turns with you, with your aircraft in
+white below the middle, and zooms out as you go faster. Your route is the pink line, red dots are stops, amber ones are runways you
 are cleared to cross, and other aircraft are blue. The pink dot is the end of your route; it and the **N** for
 north stay on the rim when they are further away. The rim fills with pink as the route gets done. Below are the next turn or stop and the taxiway you are on.
 
