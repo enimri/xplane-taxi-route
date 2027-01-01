@@ -5,7 +5,7 @@
 Pick or type the taxi clearance ATC gives you (VATSIM, IVAO or offline). The plugin draws the route on the ground and on the map:
 
 - **Green dashes** show the taxi route.
-- **Red bars** mark where you must hold short. That includes runway crossings you were not cleared for, and the holding point at the end.
+- **The green line ends** where you must hold short. That includes runway crossings you were not cleared for, and the holding point at the end. Click **Cleared** when ATC lets you go on, and the line continues.
 - **Amber bars** mark runway crossings you were cleared for.
 
 ![The clearance picker with its airport map](docs/picker-window.png)
@@ -33,7 +33,7 @@ Windows may show a SmartScreen warning because the installer isn't signed. Click
 |---|---|
 | `25C via N, N7, M` | taxi to the holding point of runway 25C via N, N7, M |
 | `taxi to holding point runway 07R via L, cross runway 18` | cleared to cross 18 (amber bar) |
-| `runway 18 via N L hold short runway 25C` | red bar at 25C, then continue after ATC clears you |
+| `runway 18 via N L hold short runway 25C` | the green line ends short of 25C, then continues after ATC clears you |
 | `07R at L5` | intersection departure from L5 |
 | `via A B to stand V155` | arrival to a stand |
 | `via N hold short L` | taxi via N and stop before L |
@@ -49,11 +49,14 @@ Supported:
 
 ### Pick the clearance by clicking (no typing)
 
-Open **Plugins → Taxi Route → Pick clearance (click)**, or bind `taxiroute/toggle_picker` to a key or joystick button.
+Open **Plugins → Taxi Route → Map and clearance**, or bind `taxiroute/toggle_picker` to a key or joystick button.
+The window has one map and one panel. Zoom out past the airport and the map becomes the area map (SIDs, STARs, your
+route and ATC); zoom back in on your airport and the airport map is there again, and the panel follows: the taxi
+clearance steps when zoomed in, the SIDs and STARs when zoomed out.
 
-The window has two halves: guided steps on the left and an airport map on the right. The yellow line at the top always tells you what to click next.
+Zoomed in on the airport, the window has two halves: guided steps on the left and an airport map on the right. The pink line at the top always tells you what to click next.
 
-1. **Click the runway** ATC gave you. It turns green. For an arrival, click **Stand...** and pick your stand from the list or from the yellow dots on the map.
+1. **Click the runway** ATC gave you. It turns pink. For an arrival, click **Stand...** and pick your stand from the list or from the yellow dots on the map.
 2. **Click the taxiways in the order ATC said them**, either in the list or directly on the map. They are numbered `1. A`, `2. C1`.
    - Blue shows the taxiways near you, and after a pick, the ones that join it.
    - Clicking the last taxiway again removes it.
@@ -61,9 +64,72 @@ The window has two halves: guided steps on the left and an airport map on the ri
    - Click **Hold short...**, then the runway or taxiway to hold short of. It turns red.
    - Click **Cross runway...**, then the runway you're cleared to cross. It turns amber.
    - Both buttons switch off after one click.
+   - **Hold point** lists the taxiways that lead onto the departure runway, the full length first.
+     Click the one ATC gave you; clicking another replaces it.
+   - Every part of the clearance is a button: click it to take just that part out.
 4. The route redraws on every click, on the map and on the ground. **Undo** steps back, and **Reset** starts over.
 
-Map controls: the mouse wheel zooms, dragging moves the map, and **Center on me** recentres it. Hover over a taxiway to see its name. The window can be resized.
+### The airport map
+
+The map shows the airport's pavement, its runways at their real width, the painted taxi lines (zoomed in), taxiway
+names, stands, your route and the aircraft around you. How much pavement there is depends on the scenery:
+some add-on airports draw theirs as 3D models, which leaves only runways and taxiways here.
+
+- The mouse wheel zooms and dragging moves the map. Hover over a taxiway or an aircraft to see what it is.
+- **Fit** shows the whole airport. **Follow me** keeps your aircraft in the middle until you drag the map.
+- Aircraft are drawn from above in the shape of their type, at their real length and wingspan: yours in white,
+  the ones on the network in cyan (dim when parked). When the map is zoomed out they stay large enough to see, and
+  an A380 still looks bigger than a Cessna.
+- **Heading up** turns the map the way you are facing; the red arrow then points north.
+- **Wide map** hides the panel on the left, and puts your flight, ATIS, METAR and clearance on the map.
+- **Mini map** opens a small round radar in the lower left corner, to keep open while taxiing. See below.
+- While you taxi, a large banner at the top shows the next turn or stop: an arrow, the distance and the taxiway,
+  with your clearance and how far is left below it.
+  The mini map has it too.
+
+### The mini map
+
+A round, game-style radar without a window frame. It turns with you, with your aircraft in white a little below the
+middle, and zooms out as you go faster. Your route is the pink line, red dots are stops, amber ones are runways you
+are cleared to cross, and other aircraft are blue. The pink dot is the end of your route; it and the **N** for
+north stay on the rim when they are further away. The rim fills with pink as the route gets done. Below are the next turn or stop and the taxiway you are on.
+
+Drag it to move it, turn the wheel to zoom, pull its edges to make it larger, and click the **x** that appears under the mouse
+to close it. It is also in the menu, and has the command `taxiroute/toggle_minimap`.
+
+### The area map: SIDs, STARs, your route and ATC online
+
+Zoom the map out (mouse wheel or **-**), or use the command `taxiroute/toggle_area_map`. It also works in the air,
+where it shows your destination. Zoom in on your airport, or click **Fit airport**, to go back.
+
+- **SIDs and STARs:** all of the airport's are listed, but the map stays clear until you pick one. Click a name
+  to see that procedure with its fixes, altitude and speed limits; click it again, or **Clear**, to take it off.
+  Limit the list to one runway, or to the runways **In use** when a live ATIS is known.
+- **All SIDs** and **All STARs** draw every one at once, cyan and pink (your route is white). A click on a line then selects it, and
+  another click on the same spot takes the next line there.
+- **Route:** the route in the aircraft while you fly, or your SimBrief flight plan. Taxi Route reads X-Plane's own
+  FMS and GPS, and the ToLiss Airbuses' autosave: switch *Autosave* on in the ISCS (*Startup/Situations*), and the
+  route shows after the first save following take-off and follows your changes at each save after that. The buttons at the top switch between its airports, and the SID and STAR
+  it uses are marked *(plan)*.
+- **ATC online:** VATSIM and IVAO, or only the network you are connected to. Centres fill their sector, and
+  airports get a dot: cyan approach, red tower, green ground, blue delivery, grey ATIS only. Hover for the
+  frequencies. Updated every minute while the map is open.
+- The wheel zooms, dragging moves. **Fit airport**, **Fit route**, **World** and **Follow me** set the view.
+
+Procedures, sectors and coastlines come from the files X-Plane already has, including an updated navigation data
+set in `Custom Data`; the AIRAC cycle is shown at the bottom. Turns are drawn as straight lines and radar
+vectors as short stubs. **It is a picture for the simulator, not a chart to fly by.**
+
+### Your SimBrief flight
+
+Type your SimBrief Pilot ID (or username) under *Plugins → Taxi Route → Settings → SimBrief*, or click
+**Set up SimBrief** on the map window. Taxi Route then loads your latest flight plan and shows it at the top:
+callsign, aircraft, airports, planned runways and off-blocks time. Parked at the departure airport, it
+pre-selects the planned runway; the runway in the aircraft's FMS and the live ATIS come first when they are
+known, and you can always click another. A plan more than a day old is shown with its age and not used for
+this. After landing, when you are not on a network, the flight's airline helps to pick a free stand.
+
+Only the ID is sent, and only to simbrief.com. It is never put in bug reports or in *Copy settings*.
 
 ### Or type it
 
@@ -74,7 +140,7 @@ Map controls: the mouse wheel zooms, dragging moves the map, and **Center on me*
 ### Saved routes
 
 Every clearance you actually taxied (not ones you only tried in the picker) is remembered for that airport.
-Both windows show them as green **Saved** buttons, most used first: one click draws the route again, a
+Both windows show them as cyan **Saved** buttons, most used first: one click draws the route again, a
 right-click forgets it. Up to 12 per airport, kept in `Output/preferences/TaxiRoute_routes.txt`.
 
 ### Live ATIS (IVAO / VATSIM)
@@ -134,7 +200,7 @@ Taxi Route only reads these files and sends nothing. Switch it off under *Plugin
 
 While the picker is open, aircraft on the ground at your airport on IVAO and VATSIM are drawn on its map as
 small cyan aircraft with their callsign (and aircraft type when zoomed in): bright when taxiing, dim when
-parked. Your own aircraft is recognised by its position and left out. The positions refresh every 30 seconds
+parked. Hover over one for its type, route, speed and network. Your own aircraft is recognised by its position and left out. The positions refresh every 30 seconds
 (the networks themselves update about every 15) and the map shows how old they are, so treat them as a
 heads-up, not a radar. Once your aircraft has been found on one network, only that network's feed is read for
 traffic (about 1-2 MB every 30 s while the picker is open). Switch it off under *Plugins → Taxi Route → Settings →
@@ -152,7 +218,7 @@ It uses the same setting as the traffic on the picker map.
 
 ### METAR and TAF
 
-The picker shows the airport's latest METAR (in yellow) and TAF (in grey, one line per change group) under the
+The picker shows the airport's latest METAR (in white) and TAF (in grey, one line per change group) under the
 live ATIS. They come from aviationweather.gov (NOAA), refreshed every 10 minutes while the picker or the main
 window is open. Only the airport code is sent. Airports without a weather station show none. Switch it off under
 *Settings → METAR and TAF*.
@@ -191,18 +257,22 @@ taxiway's centreline. The green dashes (and the follow-me car) are moved onto th
 where it runs alongside: its green centreline lights, or else the painted yellow centreline, curves
 included. Where the scenery has neither near the route, the dashes stay on the network line.
 
+The network also turns at sharp corners, where the real line curves from one taxiway into the next. The
+route therefore takes the painted curve at each turn, so the greens, the follow-me car, the maps and the distances all
+go the way the yellow line does. A corner without a painted curve is rounded off a little.
+
 ### Follow the greens
 
-By default only the next stretch of the green line is lit, up to the next red stop bar (or about 300 m),
-and it lights up further as you move, like the follow-the-greens systems at large hubs. Once you are past a
-stop bar, the line beyond it appears. While the follow-me car leads you, the line ends at the car. Switch it off under *Plugins → Taxi Route → Settings → Follow the greens* to see
+By default only the next 300 m or so of the green line is lit, and it lights up further as you move, like the
+follow-the-greens systems at large hubs. At a hold short the line always ends, with this setting on or off,
+until you are cleared (see *Hold-short warnings*). While the follow-me car leads you, the line ends at the car. Switch it off under *Plugins → Taxi Route → Settings → Follow the greens* to see
 the whole route at once (the map always shows all of it).
 - Log lines start with `TaxiRoute:` in `Log.txt`.
 
 ### After landing (arrival mode)
 
-When you slow below about 30 kt on the landing roll, the picker opens on the stand list and says which
-runway you landed on. Click your stand (list or the yellow dots on the map). Without taxiways the shortest
+Once you have left the runway, the picker opens on the stand list and says which runway you landed on
+(not while you are still on it, and not if you have already drawn a route). Click your stand (list or the yellow dots on the map). Without taxiways the shortest
 route is drawn; add the ones ATC gives you and the route follows them. Turn it off under
 *Plugins → Taxi Route → Settings → Open stand picker after landing*.
 
@@ -221,17 +291,22 @@ another stand to use that instead, or add the taxiways ATC gives you. Switch it 
 ### Hold-short warnings
 
 Approaching a hold-short point or the runway holding point, a banner at the top of the screen counts down
-the distance (amber). If you are too fast to stop gently before it, it turns red, says **SLOW DOWN** and calls
-out the hold-short point; if you roll past it without stopping it blinks **STOP! You passed ...**. Once you
-have stopped there, it goes quiet: what happens next is up to ATC. *Hold-short warnings* and *Spoken
-warnings* can be switched off in the menu.
+the distance (amber). If you are too fast to stop gently before it, it turns red and
+says **SLOW DOWN**; if you roll past it without stopping it blinks **STOP! You passed ...**. Once you
+have stopped there, it goes quiet: what happens next is up to ATC. Switch it off under
+*Plugins → Taxi Route → Settings → Hold-short warnings*. The plugin never speaks: everything is on the screen.
 
-### Spoken turns
+**When ATC clears you on**, click **Cleared** in the banner on the map or below the mini map, or bind `taxiroute/cleared` to a key
+(it is in the menu too). The green line then continues past the stop and its warnings end. The button appears
+within 300 m of the stop, so you can also use it before you get there. Each click clears one stop. If you
+stop there and move on without clicking, the line continues once you are past it.
 
-The next turn is spoken once, about 200 m before it (further at higher speed): "Left onto N7 in 200 metres",
-"Straight ahead onto A", "Sharp right onto B3". Nothing is said while you are parked or holding. Switch it
-off under *Plugins → Taxi Route → Settings → Spoken turns*. To hear only the turns, switch off *Spoken warnings* and
-leave *Spoken turns* on.
+### Wrong turn
+
+If you leave the drawn route, the banner and the mini map say **Off the route**. Click **New route** (or bind
+`taxiroute/new_route`) for a route from where you are, using the taxiways of your clearance that were still
+ahead. It avoids turning you round, and says so when that is the only way. It is not what ATC cleared: tell
+them, and check it with them. Stops you had cleared have to be cleared again.
 
 ### Progressive taxi ("continue via ...")
 
@@ -262,7 +337,7 @@ taxiways on the other side and leads on. At the end it drives off once you have 
 ### Settings
 
 *Plugins → Taxi Route → Settings...* opens one window with every option, in groups: the route on the
-ground, IVAO / VATSIM (live ATIS, traffic, which network), warnings and voice, after landing, the
+ground, IVAO / VATSIM (live ATIS, traffic, which network), warnings, after landing, the
 follow-me car and its look, and the usage counter. Click an option to switch it; each has a line on what it
 does. The Taxi Route menu itself keeps only the windows and actions. You can also give a key or button to
 the command `taxiroute/settings`.
